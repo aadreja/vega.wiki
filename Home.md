@@ -30,16 +30,26 @@ public class CountryRepo
            Name = "India",
            ShortCode = "IN",
         };
-
-        Repository<Country> countryRepo = new Repository<Country>(Fixture.Connection);
-        var id = countryRepo.Add(country);
+        
+        using(SqlConnection connection = new SqlConnection("Data Source=.;Initial Catalog=tempdb;Integrated Security=True") {
+            Repository<Country> countryRepo = new Repository<Country>(connection);
+            var id = countryRepo.Add(country);
+        }
    }
 
     public void Update() {
-       country = countryRepo.ReadOne(1); //country id 1 as parameter
-       country.Name = "India"; //update values
+       using(SqlConnection connection = new SqlConnection("Data Source=.;Initial Catalog=tempdb;Integrated Security=True") {
+           Repository<Country> countryRepo = new Repository<Country>(connection);
+           country = countryRepo.ReadOne(1); //country id 1 as parameter
+            country.Name = "India"; //update values
+          var result = countryRepo.Update(country);
+    }
+   }
 
-       Repository<Country> countryRepo = new Repository<Country>(Fixture.Connection);
-       var result = countryRepo.Update(country);
+   public void Delete() {
+using(SqlConnection connection = new SqlConnection("Data Source=.;Initial Catalog=tempdb;Integrated Security=True") {
+          Repository<Country> countryRepo = new Repository<Country>(connection);
+          var result = countryRepo.Delete(1);
+      }
    }
 }
