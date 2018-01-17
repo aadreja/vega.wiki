@@ -6,7 +6,7 @@ To get the .NET 4.0 or .NET Standard version of the Vega:
 Install-Package Vega
 ```
 
-## How to Create Entity
+## How to use Vega
 
 ``` csharp
 using System.Collections.Generic;
