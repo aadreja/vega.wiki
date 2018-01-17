@@ -9,6 +9,9 @@ Install-Package Vega
 ## How to Create Entity
 
 ``` csharp
+using Vega;
+
+//Entity Class
 [Table(NeedsHistory = true)]
 public class Country : EntityBase
 {
@@ -18,8 +21,7 @@ public class Country : EntityBase
     public string ShortCode { get; set; }
 }
 
-using Vega;
-//Insert, Update, Delete & Read Operation
+//Insert, Update, Delete & Read Operation Class
 public class CountryRepo
 {
     public void Add() {
@@ -34,8 +36,8 @@ public class CountryRepo
    }
 
     public void Update() {
-       country = countryRepo.ReadOne(1); //country id as parameter
-       country.Name = "India";
+       country = countryRepo.ReadOne(1); //country id 1 as parameter
+       country.Name = "India"; //update values
 
        Repository<Country> countryRepo = new Repository<Country>(Fixture.Connection);
        var result = countryRepo.Update(country);
