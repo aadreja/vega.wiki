@@ -47,12 +47,12 @@ public class CountryRepo
         }
     }
 
-    public bool Delete(int countryId)
+    public bool Delete(int countryId, int updatedBy)
     {
         using (SqlConnection connection = new SqlConnection(conString))
         {
             Repository<Country> countryRepo = new Repository<Country>(connection);
-            return countryRepo.Delete(countryId);
+            return countryRepo.Delete(countryId, updatedBy);
         }
     }
 
@@ -86,12 +86,14 @@ public class Demo
         Country country = new Country()
         {
             Name = "India",
-            ShortCode = "IN"
+            ShortCode = "IN",
+            CreatedBy = 1  //user id created record
         };
         country.Id = cr.Add(country);
 
         //update
         country.ShortCode = "IND";
+        country.UpdatedBy = 1; //user id updated record
         cr.Update(country);
 
         //read one
@@ -101,6 +103,6 @@ public class Demo
         List<Country> lstCountry = cr.ReadAll();
 
         //delete
-        cr.Delete(country.Id);
+        cr.Delete(country.Id, 1);
     }
 }
