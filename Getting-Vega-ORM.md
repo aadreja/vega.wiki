@@ -11,4 +11,4 @@ In the package manager console, type:
 PM> Install-Package Vega
 `
 
-Now you are ready to create your first 
+Now you are ready to create your first Entity
