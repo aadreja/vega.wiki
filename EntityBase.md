@@ -16,15 +16,27 @@ All entity must be derived from this class. This class has following default pro
 
 ### TableAttribute (On Class)
 
-* Schema
-* Name
-* NoVersionNo
-* NoIsActive - Record Active status. Auto populated at the time of Insert & soft delete.
-* NoCreatedOn - Record created date & time. Auto populated
-* NoCreatedBy - Record created by. Set this property before insert
-* NoUpdatedOn - Record updated date & time. Auto populated
-* NoUpdatedBy - Record created by. Set this property before update/delete
-* NeedsHistory - 
+Optional attribute on class.
+
+* Schema - Optional. Schema name for the entity table
+* Name - Table name for the entity. When no value provided Class name will be used as table name.
+* NoVersionNo - Default False. When table doesn't have VersionNo column
+* NoIsActive - Default False. When table doesn't have IsActive column
+* NoCreatedOn - Default False. When table doesn't have CreatedOn column
+* NoCreatedBy - Default False. When table doesn't have CreatedBy column
+* NoUpdatedOn - Default False. When table doesn't have UpdatedOn column
+* NoUpdatedBy - Default False. When table doesn't have UpdatedBy column
+* NeedsHistory - Default True. When History is required for the table
+
+``` csharp
+[Table(NeedsHistory=true, Schema="dbo", Name="tblCity", NoIsActive=true)]
+public class City : EntityBase
+{
+    public long Id { get; set; }
+    public string Name { get; set; }
+    public string State { get; set; }
+}
+```
 
 ### PrimaryKeyAttribute (On Property)
 
