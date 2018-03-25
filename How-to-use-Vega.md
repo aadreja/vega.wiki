@@ -1,4 +1,10 @@
-Using Vega is very simple. 
+Using Vega is very simple. Two classes EntityBase and Repository<T> does all work.
+
+# EntityBase
+
+
+
+# Repository<T>
 
 ## 1) Create Entity class 
 
@@ -15,7 +21,10 @@ public class Country : EntityBase
 }
 ```
 
-## 2) Create CRUD operation class
+## 2) CRUD operation
+
+You may wish to create a class for CRUD operation or write inline code to perform CRUD operation
+
 ``` csharp
 //Insert, Update, Delete & Read Operation Class
 public class CountryRepo
