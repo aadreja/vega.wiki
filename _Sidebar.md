@@ -4,4 +4,4 @@
 
 ***
 ## Getting Started ##
-* [[Getting Vega ORM]]
+* [[How-to-use-Vega]]
