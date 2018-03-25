@@ -1,8 +1,6 @@
-# EntityBase
-
 All entity must be derived from this class. Class which holds table & column info as Properties. Can be configured using attributes.
 
-## Properties
+# Properties
 
 Class has following default properties:-
 
@@ -24,9 +22,9 @@ public class City : EntityBase
 }
 ```
 
-## Attributes
+# Attributes
 
-### TableAttribute (On Class)
+## TableAttribute (On Class)
 
 Optional attribute on class.
 
@@ -50,7 +48,7 @@ public class City : EntityBase
 }
 ```
 
-### PrimaryKeyAttribute (On Property)
+## PrimaryKeyAttribute (On Property)
 
 To know Primary Key Property of an Entity. To be applied on Property. Only one property per class with this attribute is Supported. Composite Primary is not yet supported.
 
@@ -67,7 +65,7 @@ public class City : EntityBase
 }
 ```
 
-### ColumnAttribute (On Property)
+## ColumnAttribute (On Property)
 
 ColumnAttribute on Property can be defined to configure column details
 
@@ -94,7 +92,7 @@ public class City : EntityBase
 }
 ```
 
-### IgnoreColumnAttribute (On Property)
+## IgnoreColumnAttribute (On Property)
 
 Use this attribute when you want to exclude Property during Insert, Update or Read operation
 
@@ -123,7 +121,7 @@ public class City : EntityBase
 }
 ```
 
-### ForeignKeyAttribute (On Property)
+## ForeignKeyAttribute (On Property)
 
 Can be used when Foreign keys not defined on database table but still want to check database integrity on Hard/Soft Delete define. To be defined on PrimaryKey Property. 
 
