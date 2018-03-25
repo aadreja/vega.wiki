@@ -40,6 +40,8 @@ You may wish to create a class for CRUD operation or write inline code to perfor
 
 ## a) Insert
 
+Simple create Entity & set properties for Insert. Create a connection object, pass it to Repository & call Add method which will return Id of newly create record
+
 ``` csharp
 
 Country country = new Country()
@@ -51,8 +53,8 @@ Country country = new Country()
 
 using (SqlConnection connection = new SqlConnection(conString))
 {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return (int)countryRepo.Add(country);
+     Repository<Country> countryRepo = new Repository<Country>(connection);
+     return (int)countryRepo.Add(country);
 }
 ``` 
 
