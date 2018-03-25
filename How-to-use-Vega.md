@@ -13,7 +13,7 @@ public class Country : EntityBase
     public string Name { get; set; }
     public string ShortCode { get; set; }
 }
-`
+```
 
 ## 2) Create CRUD operation class
 ``` csharp
@@ -67,4 +67,4 @@ public class CountryRepo
         }
     }
 }
-`
+```
