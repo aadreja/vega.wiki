@@ -2,7 +2,7 @@ Using Vega is very simple.
 
 ## 1) Create Entity class derived from EntityBase class. Set desired Table & Field attributes.
 
-`
+``` csharp
 [Table(NeedsHistory = true)]
 public class Country : EntityBase
 {
@@ -11,10 +11,9 @@ public class Country : EntityBase
     public string Name { get; set; }
     public string ShortCode { get; set; }
 }
-`
 
 ## 2) Create CRUD operation class
-`
+``` csharp
 //Insert, Update, Delete & Read Operation Class
 public class CountryRepo
 {
@@ -65,4 +64,3 @@ public class CountryRepo
         }
     }
 }
-`
