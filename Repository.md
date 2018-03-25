@@ -69,3 +69,68 @@ using (SqlConnection con = new SqlConnection(connectionString))
 }
 ```
 Note: This method performs SoftDelete when IsActive property is defined. Use HardDelete method to perform Hard Delete
+
+# Read
+## Read One Record
+
+Reads first record with specified criteria & converts it to object.
+
+``` csharp
+
+//read one with specified id
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     City city = cityRepo.ReadOne(1); //Record Id
+}
+
+//read one with specified dynamic criteria
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     City city = cityRepo.ReadOne("Name=@Name", new { Name = "Ahmedabad" }); //Dynamic criteria
+}
+
+```
+
+## Read List
+
+Reads all records with specified criteria & converts it to enumerable object which can be converted to List.
+
+``` csharp
+//read all records
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList  = cityRepo.ReadAll().ToList();
+}
+
+//read all with specified dynamic criteria
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAll("Name=@Name", new { Name = "Ahmedabad" }).ToList(); //Dynamic criteria
+}
+
+```
+
+## Read Paged
+
+Reads all records with server side paging, specified criteria & converts it to enumerable object which can be converted to List.
+
+``` csharp
+//read all records (name column) of page no 1 with page size 5
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 1, 5).ToList();
+}
+
+//read all with specified dynamic criteria
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 1, 5, null, "State=@State", new { State = "GU" }).ToList(); //Dynamic criteria
+}
+
+```
