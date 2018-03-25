@@ -38,6 +38,25 @@ public class Country : EntityBase
 
 You may wish to create a class for CRUD operation or write inline code to perform CRUD operation
 
+## a) Insert
+
+``` csharp
+
+Country country = new Country()
+{
+    Name = "India",
+    ShortCode = "IN",
+    CreatedBy = 1  //user id created record
+};
+
+using (SqlConnection connection = new SqlConnection(conString))
+{
+            Repository<Country> countryRepo = new Repository<Country>(connection);
+            return (int)countryRepo.Add(country);
+}
+``` 
+
+
 ``` csharp
 //Insert, Update, Delete & Read Operation Class
 public class CountryRepo
