@@ -95,9 +95,32 @@ public class City : EntityBase
 
 ### IgnoreColumnAttribute (On Property)
 
-* Insert
-* Update
-* Read
+Use this attribute when you want to exclude Property during Insert, Update or Read operation
+
+* Insert - Ignore Property on Insert
+* Update - Ignore Property on Update
+* Read - Ignore Property on Read
+
+``` csharp
+[Table(NeedsHistory = true)]
+public class City : EntityBase
+{
+    [PrimaryKey(true)]
+    public long Id { get; set; }
+    [Column(Name="CityName", Title="City Name", ColumnDbType = DbType.String, NumericPrecision = 4000)]
+    public string Name { get; set; }
+    [Column(ColumnDbType = DbType.String, NumericPrecision = 50)]
+    public string State { get; set; }
+    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    public decimal Longitude { get; set; }
+    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    public decimal Latitude { get; set; }
+    [IgnoreColumn(Update = true)]
+    public int CountryId { get; set; }
+    [IgnoreColumn(true)]
+    public string CountryName { get; set; }
+}
+```
 
 ### ForeignKeyAttribute (On Property)
 
