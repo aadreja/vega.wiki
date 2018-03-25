@@ -97,37 +97,22 @@ using (SqlConnection connection = new SqlConnection(conString))
 
 To Read one record - create a connection object, pass it to repository & call ReadOne method with RecordId which will return Record object.
 
+``` csharp
 using (SqlConnection connection = new SqlConnection(conString))
 {
     Repository<Country> countryRepo = new Repository<Country>(connection);
     Country result = countryRepo.ReadOne(countryId);
 }
+```
+
+## e) ReadAll
+
+To Read All records - create a connection object, pass it to repository & call ReadAll method which will return IEnumerable list of all Records.
 
 ``` csharp
-
 using (SqlConnection connection = new SqlConnection(conString))
 {
-     Repository<Country> countryRepo = new Repository<Country>(connection);
-     bool result = countryRepo.Delete(1, 1);
-}
-``` 
-
-    public Country ReadOne(int countryId)
-    {
-        using (SqlConnection connection = new SqlConnection(conString))
-        {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return countryRepo.ReadOne(countryId);
-        }
-    }
-
-    public List<Country> ReadAll()
-    {
-        using (SqlConnection connection = new SqlConnection(conString))
-        {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return countryRepo.ReadAll().ToList();
-        }
-    }
+    Repository<Country> countryRepo = new Repository<Country>(connection);
+    List<Country> result = countryRepo.ReadAll().ToList();
 }
 ```
