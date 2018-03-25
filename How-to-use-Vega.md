@@ -12,7 +12,7 @@ All entity must be derived from this class. This class contains common propertie
 * UpdatedOn - Record updated date & time. Auto populated
 * UpdatedBy - Record created by. Set this property before update/delete
 
-Note: all properties above can be optional and can be configured using Table Attribute on class.
+Note: all properties above can be made optional defining Table Attribute on derived class.
 
 # Repository<T>
 
