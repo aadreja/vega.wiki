@@ -4,4 +4,4 @@
 
 ***
 ## Getting Started ##
-* [[How-to-use-Vega]]
+* How to use [[Vega]]
