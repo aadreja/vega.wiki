@@ -12,6 +12,16 @@ All entity must be derived from this class. This class has following default pro
 * UpdatedOn - Record updated date & time. Auto populated
 * UpdatedBy - Record created by. Set this property before update/delete
 
+``` csharp
+public class City : EntityBase
+{
+    [PrimaryKey(true)]
+    public long Id { get; set; }
+    public string Name { get; set; }
+    public string State { get; set; }
+}
+```
+
 ## Attributes
 
 ### TableAttribute (On Class)
@@ -40,7 +50,19 @@ public class City : EntityBase
 
 ### PrimaryKeyAttribute (On Property)
 
-* IsIdentity
+To know Primary Key Property of an Entity. To be applied on Property. Only one property per class with this attribute is Supported. Composite Primary is not yet supported.
+
+* IsIdentity - Default True. Primary Key column is Identity/Auto generated column or False when primary key is generated manually.
+
+``` csharp
+public class City : EntityBase
+{
+    [PrimaryKey(true)]
+    public long Id { get; set; }
+    public string Name { get; set; }
+    public string State { get; set; }
+}
+```
 
 ### ColumnAttribute (On Property)
 
