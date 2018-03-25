@@ -57,6 +57,7 @@ To know Primary Key Property of an Entity. To be applied on Property. Only one p
 * IsIdentity - Default True. Primary Key column is Identity/Auto generated column or False when primary key is generated manually.
 
 ``` csharp
+[Table(NeedsHistory=true, Schema="dbo", Name="tblCity", NoIsActive=true)]
 public class City : EntityBase
 {
     [PrimaryKey(true)]
@@ -77,7 +78,7 @@ ColumnAttribute on Property can be defined to configure column details
 * NumericScale - To explicitly define NumericScale value for Numeric Columns
 
 ``` csharp
-[Table(NeedsHistory = true)]
+[Table(NeedsHistory=true, Schema="dbo", Name="tblCity", NoIsActive=true)]
 public class City : EntityBase
 {
     [PrimaryKey(true)]
@@ -102,7 +103,7 @@ Use this attribute when you want to exclude Property during Insert, Update or Re
 * Read - Ignore Property on Read
 
 ``` csharp
-[Table(NeedsHistory = true)]
+[Table(NeedsHistory=true, Schema="dbo", Name="tblCity", NoIsActive=true)]
 public class City : EntityBase
 {
     [PrimaryKey(true)]
@@ -115,7 +116,7 @@ public class City : EntityBase
     public decimal Longitude { get; set; }
     [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
     public decimal Latitude { get; set; }
-    [IgnoreColumn(Update = true)]
+    [IgnoreColumn(false, true, false)]
     public int CountryId { get; set; }
     [IgnoreColumn(true)]
     public string CountryName { get; set; }
