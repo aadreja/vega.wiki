@@ -21,7 +21,7 @@ Here is simple guide to create first entity.
 
 ## 1) Create Entity class 
 
-Entity class must be derived from EntityBase class following by setting Table & Field attributes.
+Entity class must be derived from EntityBase class following by setting Table & Field attributes. [PrimaryKey(true)] attribute to set Property is primary key and auto generated (Identity) field.
 
 ``` csharp
 [Table(NeedsHistory = true)]
@@ -54,43 +54,63 @@ Country country = new Country()
 using (SqlConnection connection = new SqlConnection(conString))
 {
      Repository<Country> countryRepo = new Repository<Country>(connection);
-     return (int)countryRepo.Add(country);
+     int result = (int)countryRepo.Add(country);
 }
 ``` 
 
+## b) Update
+
+Create Entity & set properties with Primary Key field for update. Create a connection object, pass it to Repository & call Update method which will return True if record successfully updated or False.
 
 ``` csharp
-//Insert, Update, Delete & Read Operation Class
-public class CountryRepo
+
+Country country = new Country()
 {
-    string conString = "Data Source=.;Initial Catalog=tempdb;Integrated Security=True";
+    Id = 1,
+    Name = "India",
+    ShortCode = "IN",
+    UpdatedBy = 1  //user id updated record
+};
 
-    public int Add(Country country)
-    {
-        using (SqlConnection connection = new SqlConnection(conString))
-        {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return (int)countryRepo.Add(country);
-        }
-    }
+using (SqlConnection connection = new SqlConnection(conString))
+{
+     Repository<Country> countryRepo = new Repository<Country>(connection);
+     bool result = countryRepo.Update(country);
+}
+``` 
 
-    public bool Update(Country country)
-    {
-        using (SqlConnection connection = new SqlConnection(conString))
-        {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return countryRepo.Update(country);
-        }
-    }
+## c) Delete
 
-    public bool Delete(int countryId, int updatedBy)
-    {
-        using (SqlConnection connection = new SqlConnection(conString))
-        {
-            Repository<Country> countryRepo = new Repository<Country>(connection);
-            return countryRepo.Delete(countryId, updatedBy);
-        }
-    }
+To delete - create a connection object, pass it to repository & call Delete method with RecordId & Updated By which will return True if record successfully deleted or False.
+
+
+``` csharp
+
+using (SqlConnection connection = new SqlConnection(conString))
+{
+     Repository<Country> countryRepo = new Repository<Country>(connection);
+     bool result = countryRepo.Delete(1, 1);
+}
+``` 
+
+## d) ReadOne
+
+To Read one record - create a connection object, pass it to repository & call ReadOne method with RecordId which will return Record object.
+
+using (SqlConnection connection = new SqlConnection(conString))
+{
+    Repository<Country> countryRepo = new Repository<Country>(connection);
+    Country result = countryRepo.ReadOne(countryId);
+}
+
+``` csharp
+
+using (SqlConnection connection = new SqlConnection(conString))
+{
+     Repository<Country> countryRepo = new Repository<Country>(connection);
+     bool result = countryRepo.Delete(1, 1);
+}
+``` 
 
     public Country ReadOne(int countryId)
     {
