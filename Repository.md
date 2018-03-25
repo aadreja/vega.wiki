@@ -165,7 +165,7 @@ using (SqlConnection con = new SqlConnection(connectionString))
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, "State=@State", null, null, new { State = "GU" }, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList(); //Dynamic criteria
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, "State=@State", new { State = "GU" }, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList(); //Dynamic criteria
 }
 
 
