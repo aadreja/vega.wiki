@@ -4,6 +4,7 @@
 
 ***
 ## Getting Started ##
+* [[Getting Vega]]
 * How to use [[Vega]]
 * [[EntityBase]]
 * [[Repository]]
