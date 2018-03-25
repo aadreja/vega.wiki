@@ -1,8 +1,10 @@
 # EntityBase
 
+All entity must be derived from this class. Class which holds table & column info as Properties. Can be configured using attributes.
+
 ## Properties
 
-All entity must be derived from this class. This class has following default properties:-
+Class has following default properties:-
 
 * KeyId - Default Primary Key property. Get/Set Property defined with [PrimaryKey] attribute in derived class.
 * IsActive - Record Active status. Auto populated at the time of Insert & soft delete.
