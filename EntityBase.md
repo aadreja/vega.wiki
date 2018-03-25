@@ -125,9 +125,26 @@ public class City : EntityBase
 
 ### ForeignKeyAttribute (On Property)
 
-* SchemaName
-* TableName
-* ColumnName
-* DisplayName
-* ContainsIsActive
+Can be used when Foreign keys not defined on database table but still want to check database integrity on Hard/Soft Delete define. To be defined on PrimaryKey Property. 
 
+Note: Attribute defined on NonPrimaryKey properties will be ignored
+
+* SchemaName - Optional Schema name of Referenced table
+* TableName - Reference table name
+* ColumnName - Reference column name
+* DisplayName - Optional - Display Name used while throwing ForeignKey violation errors.
+* ContainsIsActive - Optional - Reference table contains IsActive column
+
+``` csharp
+[Table(Name = "Users", NoIsActive = true)]
+public class User : EntityBase
+{
+    [PrimaryKey(true)]
+    [ForeignKey("city", "createdby", true)]
+    [ForeignKey("city", "updatedby", true)]
+    [ForeignKey("country", "createdby", true)]
+    [ForeignKey("country", "updatedby", true)]
+    public Int16 Id { get; set; }
+    public string Username { get; set; }
+}
+```
