@@ -126,7 +126,7 @@ using (SqlConnection con = new SqlConnection(connectionString))
      List<City> cityList = cityRepo.ReadAllPaged("name", 1, 5).ToList();
 }
 
-//read all with specified dynamic criteria
+//read all records (name column) of page 1 with page size 5 & specified dynamic criteria
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
@@ -134,3 +134,40 @@ using (SqlConnection con = new SqlConnection(connectionString))
 }
 
 ```
+
+## Read Paged (No Offset - Fastest of all)
+
+Reads all records with server side paging without offset, specified criteria & converts it to enumerable object which can be converted to List. 
+
+``` csharp
+//read all records (name column) of First Page with page size 5
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First).ToList();
+}
+
+//read all records (name column) of Next Page with page size 5. Provide sorted column value & id of last row.
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.Next, null, null, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList();
+}
+
+//read all (name column) of First Page with page size 5 & specified dynamic criteria 
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, "State=@State", null, null, new { State = "GU" }).ToList(); //Dynamic criteria
+}
+
+//read all (name column) of Next Page with page size 5 & specified dynamic criteria 
+using (SqlConnection con = new SqlConnection(connectionString))
+{
+     Repository<City> cityRepo = new Repository<City>(con);
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, "State=@State", null, null, new { State = "GU" }, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList(); //Dynamic criteria
+}
+
+
+```
+Note: You can only move to Next, Previous, First and Last Page when NoOffset method is used.
