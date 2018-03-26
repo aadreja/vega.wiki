@@ -12,4 +12,5 @@ Install-Package Vega
 * How to use [[Vega]]
 * Learn more about [[EntityBase]]
 * Learn more about [[Repository]]
+* Learn more about [[Data-Definition]]
 * [[Learn more]]
