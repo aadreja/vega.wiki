@@ -1,5 +1,17 @@
 Vega has inbuilt methods for DDL statements.
 
+## DBVersion
+
+Property holds database server and version
+
+``` csharp
+using (var con = new SqlConnection(connectionString))
+{
+    Repository<City> cityRepo = new Repository<City>(con);
+    bool result = cityRepo.DBVersion;
+}
+```
+
 ## IsTableExists
 
 Checks whether database table exits for current entity table
