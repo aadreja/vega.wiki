@@ -8,4 +8,5 @@
 * How to use [[Vega]]
 * [[EntityBase]]
 * [[Repository]]
+* [[Data-Definition]]
 * [[Learn More]]
