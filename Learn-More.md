@@ -1,3 +1,15 @@
+## IsVirtualForeignKeyViolation
+
+Explicitly check Foreign Key violations. Throws error with details of violation or False if no violation.
+
+``` csharp
+using (var con = new SqlConnection(connectionString))
+{
+    Repository<City> cityRepo = new Repository<City>(con);
+    bool result = cityRepo.IsVirtualForeignKeyViolation(1);
+}
+```
+
 ## Query
 
 Query Repository method executes query with parameters and returns first column of first retrieved row in a given type. Useful when one column value is needed
