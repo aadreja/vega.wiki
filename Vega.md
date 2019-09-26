@@ -4,13 +4,13 @@ Using Vega is very simple.
 
 Here is simple guide to create first entity.
 
-## 1) Create Entity class 
+## 1) Create Entity
 
-Entity class must be derived from EntityBase class following by setting Table & Field attributes. [PrimaryKey(true)] attribute to set Property is primary key and auto generated (Identity) field.
+Entity class following by setting Table & Field attributes. [PrimaryKey(true)] attribute to set Property is primary key and if auto generated field set PrimaryKey(true) else PrimaryKey(false).
 
 ``` csharp
 [Table(NeedsHistory = true)]
-public class Country : EntityBase
+public class Country
 {
     [PrimaryKey(true)]
     public int Id { get; set; }
