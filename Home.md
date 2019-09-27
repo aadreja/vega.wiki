@@ -10,7 +10,7 @@ Install-Package Vega
 
 * Check out the tour of Vega starting with [[Getting Vega]]
 * How to use [[Vega]]
-* Learn more about [[EntityBase]]
 * Learn more about [[Repository]]
 * Learn more about [[Data-Definition]]
+* Learn more about [[EntityBase]]
 * [[Learn more]]
