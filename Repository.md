@@ -14,7 +14,6 @@ City city = new City()
     CountryId = 1,
     Longitude = 100.23m,
     Latitude = 123.23m,
-    CreatedBy = 1
 };
 
 using (SqlConnection con = new SqlConnection(connectionString))
@@ -38,7 +37,6 @@ City city = new City()
     CountryId = 1,
     Longitude = 102.23m,
     Latitude = 124.23m,
-    UpdatedBy = 1
 };
 
 using (SqlConnection con = new SqlConnection(connectionString))
@@ -58,14 +56,14 @@ To delete record use Delete method of repository. Soft Delete if Entity contains
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     bool result = cityRepo.Delete(1, 1); //Record Id & User Id
+     bool result = cityRepo.Delete(1); //Record Id & User Id
 }
 
 //hard delete 
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     bool result = cityRepo.HardDelete(1, 1); //Record Id & User Id
+     bool result = cityRepo.HardDelete(1); //Record Id & User Id
 }
 ```
 Note: This method performs SoftDelete when IsActive property is defined. Use HardDelete method to perform Hard Delete
@@ -88,7 +86,7 @@ using (SqlConnection con = new SqlConnection(connectionString))
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     City city = cityRepo.ReadOne("Name=@Name", new { Name = "Ahmedabad" }); //Dynamic criteria
+     City city = cityRepo.ReadOneWhere(new { Name = "Ahmedabad" }); //Dynamic criteria
 }
 
 ```
@@ -109,7 +107,7 @@ using (SqlConnection con = new SqlConnection(connectionString))
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAll("Name=@Name", new { Name = "Ahmedabad" }).ToList(); //Dynamic criteria
+     List<City> cityList = cityRepo.ReadAll("*", new { Name = "Ahmedabad" }).ToList(); //Dynamic criteria
 }
 
 ```
@@ -130,7 +128,7 @@ using (SqlConnection con = new SqlConnection(connectionString))
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAllPaged("name", 1, 5, null, "State=@State", new { State = "GU" }).ToList(); //Dynamic criteria
+     List<City> cityList = cityRepo.ReadAllPaged("name", 1, 5, null, new { State = "GU" }).ToList(); //Dynamic criteria
 }
 
 ```
@@ -151,21 +149,21 @@ using (SqlConnection con = new SqlConnection(connectionString))
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.Next, null, null, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList();
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.Next, null, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id).ToList();
 }
 
 //read all (name column) of First Page with page size 5 & specified dynamic criteria 
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, "State=@State", null, null, new { State = "GU" }).ToList(); //Dynamic criteria
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, null, null, new { State = "GU" }).ToList(); //Dynamic criteria
 }
 
 //read all (name column) of Next Page with page size 5 & specified dynamic criteria 
 using (SqlConnection con = new SqlConnection(connectionString))
 {
      Repository<City> cityRepo = new Repository<City>(con);
-     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, new { State = "GU" }, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id, "State=@State").ToList(); //Dynamic criteria
+     List<City> cityList = cityRepo.ReadAllPaged("name", 5, PageNavigationEnum.First, null, new object[] { cityList.LastOrDefault().Name }, cityList.LastOrDefault().Id, new { State = "GU" }).ToList(); //Dynamic criteria
 }
 
 
