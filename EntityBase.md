@@ -72,7 +72,7 @@ ColumnAttribute on Property can be defined to configure column details
 * Name - Name of column if different than Property Name
 * Title - Column title will be used to set Title and Throw exceptions
 * ColumnDbType - To explicitly define Column dbtype when default .net type to dbtype conversion is not needed.
-* NumericPrecision - To explicitly define NumericPrecision/Size of Column
+* Size - To explicitly define Size of Column
 * NumericScale - To explicitly define NumericScale value for Numeric Columns
 
 ``` csharp
@@ -81,13 +81,13 @@ public class City : EntityBase
 {
     [PrimaryKey(true)]
     public long Id { get; set; }
-    [Column(Name="CityName", Title="City Name", ColumnDbType = DbType.String, NumericPrecision = 4000)]
+    [Column(Name="CityName", Title="City Name", ColumnDbType = DbType.String, Size = 4000)]
     public string Name { get; set; }
     [Column(ColumnDbType = DbType.String, NumericPrecision = 50)]
     public string State { get; set; }
-    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    [Column(ColumnDbType = DbType.Decimal, Size = 10, NumericScale = 2)]
     public decimal Longitude { get; set; }
-    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    [Column(ColumnDbType = DbType.Decimal, Size = 10, NumericScale = 2)]
     public decimal Latitude { get; set; }
 }
 ```
@@ -106,13 +106,13 @@ public class City : EntityBase
 {
     [PrimaryKey(true)]
     public long Id { get; set; }
-    [Column(Name="CityName", Title="City Name", ColumnDbType = DbType.String, NumericPrecision = 4000)]
+    [Column(Name="CityName", Title="City Name", ColumnDbType = DbType.String, Size = 4000)]
     public string Name { get; set; }
-    [Column(ColumnDbType = DbType.String, NumericPrecision = 50)]
+    [Column(ColumnDbType = DbType.String, Size = 50)]
     public string State { get; set; }
-    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    [Column(ColumnDbType = DbType.Decimal, Size = 10, NumericScale = 2)]
     public decimal Longitude { get; set; }
-    [Column(ColumnDbType = DbType.Decimal, NumericPrecision = 10, NumericScale = 2)]
+    [Column(ColumnDbType = DbType.Decimal, Size = 10, NumericScale = 2)]
     public decimal Latitude { get; set; }
     [IgnoreColumn(false, true, false)]
     public int CountryId { get; set; }
