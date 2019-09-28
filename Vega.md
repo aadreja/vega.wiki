@@ -9,7 +9,6 @@ Here is simple guide to create first entity.
 Entity class following by setting Table & Field attributes. [PrimaryKey(true)] attribute to set Property is primary key and if auto generated field set PrimaryKey(true) else PrimaryKey(false).
 
 ``` csharp
-[Table(NeedsHistory = true)]
 public class Country
 {
     [PrimaryKey(true)]
@@ -25,7 +24,7 @@ You may wish to create a class for CRUD operation or write inline code to perfor
 
 ## a) Insert
 
-Simple create Entity & set properties for Insert. Create a connection object, pass it to Repository & call Add method which will return Id of newly create record
+Create object of Entity with desired values. Create a connection object, pass it to Repository & call Add method which will return Id of newly create record
 
 ``` csharp
 
@@ -33,7 +32,6 @@ Country country = new Country()
 {
     Name = "India",
     ShortCode = "IN",
-    CreatedBy = 1  //user id created record
 };
 
 using (SqlConnection connection = new SqlConnection(conString))
@@ -45,7 +43,7 @@ using (SqlConnection connection = new SqlConnection(conString))
 
 ## b) Update
 
-Create Entity & set properties with Primary Key field for update. Create a connection object, pass it to Repository & call Update method which will return True if record successfully updated or False.
+Create object of Entity with desired values. Set Primary Key field to update specific record. Create a connection object, pass it to Repository & call Update method which will return True if record successfully updated or False.
 
 ``` csharp
 
@@ -54,7 +52,6 @@ Country country = new Country()
     Id = 1,
     Name = "India",
     ShortCode = "IN",
-    UpdatedBy = 1  //user id updated record
 };
 
 using (SqlConnection connection = new SqlConnection(conString))
@@ -66,7 +63,7 @@ using (SqlConnection connection = new SqlConnection(conString))
 
 ## c) Delete
 
-To delete - create a connection object, pass it to repository & call Delete method with RecordId & Updated By which will return True if record successfully deleted or False.
+To delete - create a connection object, pass it to repository & call Delete method with RecordId which will return True if record successfully deleted or False.
 
 
 ``` csharp
@@ -74,7 +71,7 @@ To delete - create a connection object, pass it to repository & call Delete meth
 using (SqlConnection connection = new SqlConnection(conString))
 {
      Repository<Country> countryRepo = new Repository<Country>(connection);
-     bool result = countryRepo.Delete(1, 1);
+     bool result = countryRepo.Delete(1);
 }
 ``` 
 
@@ -102,7 +99,7 @@ using (SqlConnection connection = new SqlConnection(conString))
 }
 ```
 
-# EntityBase - Optional abstract class where no need to declare common attributes in child class
+# EntityBase - Optional abstract class with common attributes.
 
 All entity may be derived from EntityBase. This class contains common properties below:-
 
